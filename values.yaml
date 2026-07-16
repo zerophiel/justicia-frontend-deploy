@@ -18,7 +18,14 @@ configMap:
     # Dibaca oleh nginx/entrypoint.sh SAAT CONTAINER START (lihat repo
     # justicia-frontend untuk detail lengkap kenapa ini bukan VITE_API_BASE_URL biasa),
     # BUKAN oleh Vite saat build — nama key sengaja tanpa prefix VITE_.
-    API_BASE_URL: "https://justicia.danuartawiratama.dev/api"
+    #
+    # PENTING: JANGAN tambahkan suffix "/api" di sini — kode frontend
+    # (src/composables/useSlides.js di repo justicia-frontend) SUDAH menambahkan
+    # "/api/slides" dan "/api/playbook" sendiri di setiap fetch(). Kalau value ini
+    # diisi "...dev/api", hasilnya jadi double: fetch ke ".../api/api/slides" yang
+    # 404 (bug nyata yang sempat terjadi di production — pelajaran: value ini harus
+    # berupa ORIGIN POLOS, bukan base path API).
+    API_BASE_URL: "https://justicia.danuartawiratama.dev"
 
 resources:
   # Frontend cuma serve file statis lewat Nginx, jauh lebih ringan dibanding backend
